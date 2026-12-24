@@ -1,0 +1,7 @@
+label,both,manual_only,auto_only,neither
+any,59,1,0,0
+smooth,59,1,0,0
+alias,0,4,0,56
+texture,1,1,11,47
+halo,0,2,15,43
+other,0,0,0,60

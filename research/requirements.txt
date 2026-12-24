@@ -1,0 +1,15 @@
+numpy
+scipy
+scikit-image
+scikit-learn
+opencv-python-headless
+pillow
+pandas
+matplotlib
+torch
+lpips
+datasets<4
+super-image
+
+timm
+huggingface-hub
