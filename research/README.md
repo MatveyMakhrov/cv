@@ -21,3 +21,18 @@
     python scripts/postprocess_eval.py --models swinir realesrgan edsr swinir_gan --lpips --out rerun
 
 Источники изображений заданы в srpost/data.py, источники весов в srpost/models.py.
+
+## Подбор параметров и предел смешивания
+
+В work/tuned_params.csv приведены выбранные параметры четырёх сетей. В scripts/postprocess_eval.py перебираются 12 сочетаний порога, показателя степени и радиуса фильтра для каждой сети. Критерий выбора — среднее пиковое отношение сигнала к шуму по яркости на последних 30 изображениях валидационной части DIV2K до обратной проекции.
+
+В work/oracle_per_image.csv сохранён результат выбора по ошибке в окне 9 × 9. В work/blend_bound.csv для тех же изображений приведены исходная точность, точность адаптивного смешивания, выбора по окну и верхняя граница для произвольного веса в каждом пикселе. Все значения выражены в децибелах.
+
+Для повторения расчёта после запуска моделей и постобработки из раздела выше выполните из research
+
+    python scripts/analyze_oracle.py --models swinir realesrgan edsr swinir_gan --out rerun
+    python scripts/blend_bound.py --outputs rerun --tables rerun
+
+Для сверки опубликованных данных без повторного запуска сетей
+
+    python -c "import pandas as pd; d=pd.read_csv('work/blend_bound.csv'); print(d.groupby('model')[['original','adaptive','local_choice','bound']].mean().round(3))"
